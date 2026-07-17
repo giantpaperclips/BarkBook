@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Grooming Appointment | BarkBook</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #fdfbf7;
+      --card-bg: #ffffff;
+      --primary: #d97706; /* Dog amber/orange */
+      --primary-hover: #b45309;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.08), 0 8px 10px -6px rgba(217, 119, 6, 0.08);
+      --font: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text);
+      font-family: var(--font);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--card-bg);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(217, 119, 6, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-2px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logo span {
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--text);
+      background-color: #fafafa;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .status-msg {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status-msg.success {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      display: block;
+    }
+
+    .status-msg.error {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo"><span>🐾</span> BarkBook</div>
+    <div class="subtitle">Request an Appointment for your Pup</div>
+  </div>
+
+  <form id="bookingForm">
+    <div class="row">
+      <div class="form-group">
+        <label for="petName">Dog's Name</label>
+        <input type="text" id="petName" placeholder="e.g. Buddy" required>
+      </div>
+      <div class="form-group">
+        <label for="breed">Dog's Breed</label>
+        <input type="text" id="breed" placeholder="e.g. Golden Retriever" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ownerName">Owner's Name</label>
+      <input type="text" id="ownerName" placeholder="e.g. David Smith" required>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="ownerPhone">UK Phone Number</label>
+        <input type="tel" id="ownerPhone" placeholder="e.g. 07700 900077" required>
+      </div>
+      <div class="form-group">
+        <label for="ownerEmail">Email Address</label>
+        <input type="email" id="ownerEmail" placeholder="e.g. owner@example.co.uk" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="serviceId">Service Type</label>
+        <select id="serviceId" required>
+          <option value="1">Bath & Blow Dry (1hr) - £35</option>
+          <option value="2">Full Groom (2hr) - £60</option>
+          <option value="3">Dog Walking (30m) - £15</option>
+          <option value="4">Nail Clipping (15m) - £10</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="requestedTime">Date & Time</label>
+        <input type="datetime-local" id="requestedTime" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Special Requirements / Notes</label>
+      <textarea id="notes" placeholder="e.g. nervous around other dogs, skin allergies..."></textarea>
+    </div>
+
+    <button type="submit" class="btn">Request Booking</button>
+  </form>
+
+  <div id="statusMsg" class="status-msg"></div>
+</div>
+
+<!-- Firebase SDK Integration -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // Pre-configured using your google-services.json project credentials
+  const firebaseConfig = {
+    apiKey: "AIzaSyAsEqIbxIAjxOk-SgecHPURHOtIKJAIP1I",
+    projectId: "barkbook-6e2ea",
+    authDomain: "barkbook-6e2ea.firebaseapp.com",
+    storageBucket: "barkbook-6e2ea.firebasestorage.app"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusMsg = document.getElementById("statusMsg");
+    statusMsg.className = "status-msg";
+    statusMsg.style.display = "none";
+
+    const webId = crypto.randomUUID();
+    const petName = document.getElementById("petName").value;
+    const breed = document.getElementById("breed").value;
+    const ownerName = document.getElementById("ownerName").value;
+    const ownerPhone = document.getElementById("ownerPhone").value;
+    const ownerEmail = document.getElementById("ownerEmail").value;
+    const serviceId = parseInt(document.getElementById("serviceId").value);
+    const requestedTime = document.getElementById("requestedTime").value;
+    const notes = document.getElementById("notes").value;
+
+    const requestedTimeMillis = new Date(requestedTime).getTime();
+
+    try {
+      // Add booking request document directly to Cloud Firestore collection
+      await setDoc(doc(db, "booking_requests", webId), {
+        id: webId,
+        webId: webId,
+        petName: petName,
+        breed: breed,
+        ownerName: ownerName,
+        ownerPhone: ownerPhone,
+        ownerEmail: ownerEmail,
+        serviceId: serviceId,
+        groomerId: 0,
+        requestedTimeMillis: requestedTimeMillis,
+        status: "Pending",
+        notes: notes
+      });
+
+      statusMsg.textContent = "🐾 Request sent! The owner will review and confirm your slot shortly.";
+      statusMsg.classList.add("success");
+      document.getElementById("bookingForm").reset();
+    } catch (error) {
+      console.error("Error writing document to Firestore: ", error);
+      statusMsg.textContent = "⚠️ Failed to send booking request. Please check connection and try again.";
+      statusMsg.classList.add("error");
+    }
+  });
+</script>
+</body>
+</html>
