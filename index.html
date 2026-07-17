@@ -255,7 +255,9 @@
     statusMsg.className = "status-msg";
     statusMsg.style.display = "none";
 
-    const webId = crypto.randomUUID();
+    const webId = (typeof crypto !== 'undefined' && crypto.randomUUID) 
+      ? crypto.randomUUID() 
+      : 'web_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
     const petName = document.getElementById("petName").value;
     const breed = document.getElementById("breed").value;
     const ownerName = document.getElementById("ownerName").value;
@@ -286,11 +288,13 @@
 
       statusMsg.textContent = "🐾 Request sent! The owner will review and confirm your slot shortly.";
       statusMsg.classList.add("success");
+      statusMsg.style.display = "block";
       document.getElementById("bookingForm").reset();
     } catch (error) {
       console.error("Error writing document to Firestore: ", error);
       statusMsg.textContent = "⚠️ Failed to send booking request. Please check connection and try again.";
       statusMsg.classList.add("error");
+      statusMsg.style.display = "block";
     }
   });
 </script>
