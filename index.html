@@ -269,9 +269,19 @@
 
     const requestedTimeMillis = new Date(requestedTime).getTime();
 
+    // No restriction check needed since we are booking for a year
+
+    const salonCode = new URLSearchParams(window.location.search).get("salon")?.trim().toUpperCase();
+    if (!salonCode) {
+      statusMsg.textContent = "⚠️ Missing salon code in link. Please ask your dog grooming salon for their BarkBook booking link.";
+      statusMsg.classList.add("error");
+      statusMsg.style.display = "block";
+      return;
+    }
+
     try {
-      // Add booking request document directly to Cloud Firestore collection
-      await setDoc(doc(db, "booking_requests", webId), {
+      // Add booking request document directly to the specific salon's Cloud Firestore collection
+      await setDoc(doc(db, "businesses", salonCode, "booking_requests", webId), {
         id: webId,
         webId: webId,
         petName: petName,
